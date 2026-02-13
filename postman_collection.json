@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "API REST Pacientes con JWT",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "🔐 AUTENTICACIÓN",
+      "item": [
+        {
+          "name": "1. Registrar Usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"email\": \"juan@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "2. Login (Obtener Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"test@test.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "3. Obtener Mi Perfil",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/auth/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "4. Renovar Token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/auth/refresh",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "auth", "refresh"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 PACIENTES (Protegido)",
+      "item": [
+        {
+          "name": "Obtener todos los pacientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/pacientes?page=1&limit=10",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "pacientes"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "10"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Obtener paciente por ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/pacientes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "pacientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Crear paciente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pedro\",\n  \"apellido\": \"Martínez\",\n  \"email\": \"pedro.martinez@example.com\",\n  \"telefono\": \"+34 555 666 777\",\n  \"fecha_nacimiento\": \"1988-07-20\",\n  \"sexo\": \"M\",\n  \"direccion\": \"Calle Nueva 999\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/pacientes",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "pacientes"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar paciente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Carlos\",\n  \"email\": \"juancarlos.perez@example.com\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/pacientes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "pacientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar paciente",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/pacientes/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "pacientes", "1"]
+            }
+          }
+        },
+        {
+          "name": "Buscar pacientes",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost/ApiRestPacientes/public/pacientes/search?q=Juan",
+              "protocol": "http",
+              "host": ["localhost"],
+              "path": ["ApiRestPacientes", "public", "pacientes", "search"],
+              "query": [
+                {"key": "q", "value": "Juan"}
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
